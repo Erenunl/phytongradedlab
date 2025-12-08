@@ -1,3 +1,6 @@
+//Eren Unal 241ADB152
+//python phyton.py -i db.csv
+
 import argparse
 import csv
 import json
@@ -287,4 +290,5 @@ Examples:
 
 
 if __name__ == "__main__":
+
     main()

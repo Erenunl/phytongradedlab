@@ -56,12 +56,13 @@ def validate_flight_record(record, line_number):
     if len(record) != len(required_fields):
         return False, ["missing required fields"], None
     
-    flight_id = record.get('flight_id', '').strip()
-    origin = record.get('origin', '').strip()
-    destination = record.get('destination', '').strip()
-    departure = record.get('departure_datetime', '').strip()
-    arrival = record.get('arrival_datetime', '').strip()
-    price = record.get('price', '').strip()
+    # Safely get and strip values, handling None
+    flight_id = (record.get('flight_id') or '').strip()
+    origin = (record.get('origin') or '').strip()
+    destination = (record.get('destination') or '').strip()
+    departure = (record.get('departure_datetime') or '').strip()
+    arrival = (record.get('arrival_datetime') or '').strip()
+    price = (record.get('price') or '').strip()
     
     # Validate flight_id
     if not validate_flight_id(flight_id):
@@ -290,6 +291,5 @@ Examples:
 
 
 if __name__ == "__main__":
-
     main()
 
